@@ -1,0 +1,96 @@
+{
+	"info": {
+		"name": "Pruebas API Usuarios",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Obtener todos los usuarios",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/usuarios",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["usuarios"]
+				}
+			}
+		},
+		{
+			"name": "2. Obtener usuario por ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/usuarios/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["usuarios", "1"]
+				}
+			}
+		},
+		{
+			"name": "3. Crear nuevo usuario",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Ana Gómez\",\n  \"email\": \"ana@email.com\",\n  \"ciudad\": \"Santiago\",\n  \"empresa\": \"Innovatech\",\n  \"telefono\": \"809-555-5678\",\n  \"website\": \"www.innovatech.do\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["usuarios"]
+				}
+			}
+		},
+		{
+			"name": "4. Actualizar usuario",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Juan Pérez Modificado\",\n  \"email\": \"juan.modificado@email.com\",\n  \"ciudad\": \"Santo Domingo\",\n  \"empresa\": \"Tech Solutions Pro\",\n  \"telefono\": \"809-555-9999\",\n  \"website\": \"www.techsolutionspro.com\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["usuarios", "1"]
+				}
+			}
+		},
+		{
+			"name": "5. Eliminar usuario",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/usuarios/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["usuarios", "1"]
+				}
+			}
+		}
+	]
+}

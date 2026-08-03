@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost:3000/usuarios/1
+description: ""
+url: http://localhost:3000/usuarios/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"nombre\": \"Hansel Alexander\",\r
+
+    \  \"email\": \"haan27@gmail.com\",\r
+
+    \  \"ciudad\": \"Santo Domingo\",\r
+
+    \  \"empresa\": \"Tech Solutions Pro\",\r
+
+    \  \"telefono\": \"8294061127\",\r
+
+    \  \"website\": \"www.techsolutionspro.com\"\r
+
+    }"
+order: 3534060089781117

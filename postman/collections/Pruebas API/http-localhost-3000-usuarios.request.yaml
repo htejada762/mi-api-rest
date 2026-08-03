@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost:3000/usuarios
+description: ""
+url: http://localhost:3000/usuarios
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"nombre\": \"Iro Bautista\",\r
+
+    \  \"email\": \"iro@email.com\",\r
+
+    \  \"ciudad\": \"Santo Domingo\",\r
+
+    \  \"empresa\": \"Innovatech\",\r
+
+    \  \"telefono\": \"809-555-5678\",\r
+
+    \  \"website\": \"www.innovatech.do\"\r
+
+    }"
+order: 1277462285922362

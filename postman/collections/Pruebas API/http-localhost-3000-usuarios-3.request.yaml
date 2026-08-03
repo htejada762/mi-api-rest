@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:3000/usuarios/3
+description: ""
+url: http://localhost:3000/usuarios/3
+method: GET
+order: 1785713880845

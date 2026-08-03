@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:3000/usuarios/2
+description: ""
+url: http://localhost:3000/usuarios/2
+method: DELETE
+order: 3769864796931953
