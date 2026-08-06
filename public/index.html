@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Usuarios</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    form { margin-bottom: 20px; border: 1px solid #ccc; padding: 15px; border-radius: 5px; width: 300px; }
+    div { margin-bottom: 10px; }
+    table, th, td { border: 1px solid #ddd; border-collapse: collapse; padding: 8px; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+
+  <h1>Gestión de Usuarios</h1>
+
+  <!-- Formulario para Crear / Editar -->
+  <form id="form-usuario">
+    <h3>Formulario de Usuario</h3>
+    <input type="hidden" id="usuario-id">
+    <div>
+      <label for="nombre">Nombre:</label><br>
+      <input type="text" id="nombre" required>
+    </div>
+    <div>
+      <label for="email">Email:</label><br>
+      <input type="email" id="email" required>
+    </div>
+    <button type="submit" id="btn-guardar">Guardar Usuario</button>
+  </form>
+
+  <p id="mensaje-error" class="error"></p>
+
+  <!-- Tabla para Listar / Leer -->
+  <h2>Lista de Usuarios</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-usuarios">
+      <!-- Se llena dinámicamente -->
+    </tbody>
+  </table>
+
+  <script>
+    const API_URL = '/api/usuarios';
+
+    async function cargarUsuarios() {
+      const res = await fetch(API_URL);
+      const usuarios = await res.json();
+      const tbody = document.getElementById('tabla-usuarios');
+      tbody.innerHTML = '';
+      usuarios.forEach(u => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${u.id}</td>
+            <td>${u.nombre}</td>
+            <td>${u.email}</td>
+            <td>
+              <button class="btn-editar" onclick="cargarParaEditar(${u.id}, '${u.nombre}', '${u.email}')">Editar</button>
+              <button class="btn-eliminar" onclick="eliminarUsuario(${u.id})">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    document.getElementById('form-usuario').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('usuario-id').value;
+      const nombre = document.getElementById('nombre').value;
+      const email = document.getElementById('email').value;
+      const mensajeError = document.getElementById('mensaje-error');
+      mensajeError.innerText = '';
+
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `${API_URL}/${id}` : API_URL;
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'json' },
+        body: JSON.stringify({ nombre, email })
+      });
+
+      if (!res.ok) {
+        mensajeError.innerText = 'Error en la solicitud';
+        return;
+      }
+
+      document.getElementById('form-usuario').reset();
+      document.getElementById('usuario-id').value = '';
+      cargarUsuarios();
+    });
+
+    function cargarParaEditar(id, nombre, email) {
+      document.getElementById('usuario-id').value = id;
+      document.getElementById('nombre').value = nombre;
+      document.getElementById('email').value = email;
+    }
+
+    async function eliminarUsuario(id) {
+      await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+      cargarUsuarios();
+    }
+
+    cargarUsuarios();
+  </script>
+</body>
+</html>
