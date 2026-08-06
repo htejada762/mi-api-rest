@@ -1,0 +1,217 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-08-06T01:58:52.669Z",
+    "end": "2026-08-06T01:58:59.285Z",
+    "duration": 6616,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "5f4a6f77-e6bf-48d0-94a8-4f1edc180c0d",
+      "title": "",
+      "fullFile": "C:\\mi-api-rest\\test\\selenium_test.js",
+      "file": "\\test\\selenium_test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+          "title": "Pruebas Automatizadas con Selenium - API Usuarios Frontend",
+          "fullFile": "C:\\mi-api-rest\\test\\selenium_test.js",
+          "file": "\\test\\selenium_test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Pruebas Automatizadas con Selenium - API Usuarios Frontend\"",
+              "fullTitle": "Pruebas Automatizadas con Selenium - API Usuarios Frontend \"before all\" hook in \"Pruebas Automatizadas con Selenium - API Usuarios Frontend\"",
+              "timedOut": false,
+              "duration": 924,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Selenium detectará y usará automáticamente tu versión de Chrome (v150)\ndriver = await new Builder().forBrowser('chrome').build();\nawait driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "25ef24af-a8a3-40b7-ba36-b2931fa75050",
+              "parentUUID": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Pruebas Automatizadas con Selenium - API Usuarios Frontend\"",
+              "fullTitle": "Pruebas Automatizadas con Selenium - API Usuarios Frontend \"after all\" hook in \"Pruebas Automatizadas con Selenium - API Usuarios Frontend\"",
+              "timedOut": false,
+              "duration": 104,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "5a639848-5c37-401b-b16d-3f6faf4a76cc",
+              "parentUUID": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "HU01 - Consultar Usuarios: Carga de lista inicial (Camino Feliz)",
+              "fullTitle": "Pruebas Automatizadas con Selenium - API Usuarios Frontend HU01 - Consultar Usuarios: Carga de lista inicial (Camino Feliz)",
+              "timedOut": false,
+              "duration": 591,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get('http://localhost:3000');\n\n// Esperar a que la tabla de usuarios sea visible\nconst tabla = await driver.findElement(By.id('tabla-usuarios'));\nassert.ok(await tabla.isDisplayed());\nawait tomarCaptura(driver, 'HU01_Consultar_CaminoFeliz');",
+              "err": {},
+              "uuid": "2ed5fca1-5826-4599-a718-f4e86681b026",
+              "parentUUID": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "HU02 - Crear Usuario: Registrar datos válidos (Camino Feliz)",
+              "fullTitle": "Pruebas Automatizadas con Selenium - API Usuarios Frontend HU02 - Crear Usuario: Registrar datos válidos (Camino Feliz)",
+              "timedOut": false,
+              "duration": 1543,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get('http://localhost:3000');\nawait driver.findElement(By.id('nombre')).sendKeys('Carlos Gómez');\nawait driver.findElement(By.id('email')).sendKeys('carlos@test.com');\nawait driver.findElement(By.id('btn-guardar')).click();\n// Pausa breve para permitir la actualización del DOM\nawait driver.sleep(1000);\nawait tomarCaptura(driver, 'HU02_Crear_CaminoFeliz');",
+              "err": {},
+              "uuid": "6a06da4a-f796-4ffb-9e32-6e28225a857b",
+              "parentUUID": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "HU03 - Crear Usuario: Intento de envío con campos vacíos (Prueba Negativa)",
+              "fullTitle": "Pruebas Automatizadas con Selenium - API Usuarios Frontend HU03 - Crear Usuario: Intento de envío con campos vacíos (Prueba Negativa)",
+              "timedOut": false,
+              "duration": 572,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get('http://localhost:3000');\n// Intentar guardar sin llenar nombre ni email\nawait driver.findElement(By.id('btn-guardar')).click();\nawait tomarCaptura(driver, 'HU03_Crear_PruebaNegativa');",
+              "err": {},
+              "uuid": "1c29d5c2-e852-423c-b23e-2be57dbde849",
+              "parentUUID": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "HU04 - Actualizar Usuario: Nombre en el límite máximo de caracteres (Prueba de Límites)",
+              "fullTitle": "Pruebas Automatizadas con Selenium - API Usuarios Frontend HU04 - Actualizar Usuario: Nombre en el límite máximo de caracteres (Prueba de Límites)",
+              "timedOut": false,
+              "duration": 1568,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get('http://localhost:3000');\n// Cargar formulario con datos largos para probar límites\nconst textoLimite = 'A'.repeat(100);\n\nawait driver.findElement(By.id('nombre')).clear();\nawait driver.findElement(By.id('nombre')).sendKeys(textoLimite);\nawait driver.findElement(By.id('email')).clear();\nawait driver.findElement(By.id('email')).sendKeys('limite@test.com');\nawait driver.findElement(By.id('btn-guardar')).click();\nawait driver.sleep(1000);\nawait tomarCaptura(driver, 'HU04_Actualizar_PruebaLimites');",
+              "err": {},
+              "uuid": "755b5c4b-0461-42dd-9995-668d106b6d45",
+              "parentUUID": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "HU05 - Eliminar Usuario: Remover elemento de la lista (Camino Feliz)",
+              "fullTitle": "Pruebas Automatizadas con Selenium - API Usuarios Frontend HU05 - Eliminar Usuario: Remover elemento de la lista (Camino Feliz)",
+              "timedOut": false,
+              "duration": 1281,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get('http://localhost:3000');\n// Buscar y presionar el primer botón de eliminar si existe\nconst botonesEliminar = await driver.findElements(By.css('.btn-eliminar'));\nif (botonesEliminar.length > 0) {\n  await botonesEliminar[0].click();\n}\nawait driver.sleep(1000);\nawait tomarCaptura(driver, 'HU05_Eliminar_CaminoFeliz');",
+              "err": {},
+              "uuid": "45793132-b8af-4145-a59e-d6f3d749782a",
+              "parentUUID": "f8a57e9e-739d-4956-bdc7-86e1a8c3e5b4",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2ed5fca1-5826-4599-a718-f4e86681b026",
+            "6a06da4a-f796-4ffb-9e32-6e28225a857b",
+            "1c29d5c2-e852-423c-b23e-2be57dbde849",
+            "755b5c4b-0461-42dd-9995-668d106b6d45",
+            "45793132-b8af-4145-a59e-d6f3d749782a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5555,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "reporte_selenium",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.0.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reportes",
+        "reportFilename": "reporte_selenium"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
